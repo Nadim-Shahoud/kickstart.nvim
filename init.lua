@@ -165,22 +165,12 @@ do
   vim.o.cursorline = true
 
   -- Minimal number of screen lines to keep above and below the cursor.
-  vim.o.scrolloff = 9999
+  vim.o.scrolloff = 10
 
   -- if performing an operation that would fail due to unsaved changes in the buffer (like `:q`),
   -- instead raise a dialog asking if you wish to save the current file(s)
   -- See `:help 'confirm'`
   vim.o.confirm = true
-
-  vim.o.wrap = false
-
-  -- CUSTOM
-  vim.keymap.set('n', ';', ':')
-  vim.keymap.set('n', '<leader>ge', vim.cmd.Ex, { desc = 'Exit File' })
-  vim.keymap.set('n', '<leader>j', 'o<esc>', { desc = 'Line Below' })
-  vim.keymap.set('n', '<leader>k', 'O<esc>', { desc = 'Line Above' })
-  vim.keymap.set('n', 'q:', '<nop>')
-  -- CUSTOM
 end
 
 -- ============================================================
@@ -371,6 +361,7 @@ do
       changedelete = { text = '~' }, ---@diagnostic disable-line: missing-fields
     },
     -- gitsigns.nvim's recommended keymaps:
+    --[[
     on_attach = function(bufnr)
       -- Navigation
       vim.keymap.set('n', ']c', function()
@@ -410,6 +401,7 @@ do
       -- Text object
       vim.keymap.set({ 'o', 'x' }, 'ih', gitsigns.select_hunk, { desc = 'text object [i]nside [h]unk', buf = bufnr })
     end,
+    --]]
   }
 
   -- Useful plugin to show you pending keybinds.
@@ -422,7 +414,7 @@ do
     spec = {
       { '<leader>s', group = '[S]earch', mode = { 'n', 'v' } },
       { '<leader>t', group = '[T]oggle' },
-      { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
+      -- { '<leader>h', group = 'Git [H]unk', mode = { 'n', 'v' } }, -- Enable gitsigns recommended keymaps first
       { 'gr', group = 'LSP Actions', mode = { 'n' } },
     },
   }
@@ -433,18 +425,18 @@ do
   -- change the command under that to load whatever the name of that colorscheme is.
   --
   -- If you want to see what colorschemes are already installed, you can use `:Telescope colorscheme`.
-  vim.pack.add { gh 'folke/tokyonight.nvim' }
+  vim.pack.add { gh 'rebelot/kanagawa.nvim' }
   ---@diagnostic disable-next-line: missing-fields
-  require('tokyonight').setup {
-    styles = {
-      comments = { italic = false }, -- Disable italics in comments
-    },
+  require('kanagawa').setup {
+    commentStyle = { italic = false }, -- Disable italics in comments
+    transparent = true,
+    colors = { theme = { all = { ui = { bg_gutter = 'none' } } } },
   }
 
   -- Load the colorscheme here.
   -- Like many other themes, this one has different styles, and you could load
-  -- any other, such as 'tokyonight-storm', 'tokyonight-moon', or 'tokyonight-day'.
-  -- vim.cmd.colorscheme 'tokyonight-night'
+  -- any other, such as 'kanagawa-wave', 'kanagawa-dragon', or 'kanagawa-lotus'.
+  vim.cmd.colorscheme 'kanagawa-wave'
 
   -- Highlight todo, notes, etc in comments
   vim.pack.add { gh 'folke/todo-comments.nvim' }
@@ -1010,47 +1002,6 @@ do
   })
 end
 
-
--- Harpoon
-do
-  vim.pack.add({
-    { src = 'https://github.com/ThePrimeagen/harpoon', version = 'harpoon2' },
-  })
-
-  local harpoon = require('harpoon')
-
-  harpoon:setup()
-
-  vim.keymap.set('n', '<leader>a', function()
-    harpoon:list():add()
-  end)
-
-  vim.keymap.set('n', '<leader>h', function()
-    harpoon.ui:toggle_quick_menu(harpoon:list())
-  end)
-
-  vim.keymap.set('n', '<C-h>', function()
-    harpoon:list():select(1)
-  end)
-  vim.keymap.set('n', '<C-j>', function()
-    harpoon:list():select(2)
-  end)
-  vim.keymap.set('n', '<C-k>', function()
-    harpoon:list():select(3)
-  end)
-  vim.keymap.set('n', '<C-l>', function()
-    harpoon:list():select(4)
-  end)
-end
-
-do
-  vim.pack.add({
-    { src = 'https://github.com/rebelot/kanagawa.nvim' },
-  })
-
-  vim.cmd.colorscheme 'kanagawa-dragon'
-end
-
 -- ============================================================
 -- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS
 -- kickstart.plugins.* examples
@@ -1074,6 +1025,7 @@ do
   -- NOTE: You can add your own plugins, configuration, etc. in `lua/custom/plugins/*.lua`.
   --
   -- For independent modules, uncomment the convenience loader:
+  require 'custom.options'
   require 'custom.plugins'
   --
   -- `custom.plugins` automatically loads files from that directory, but their
